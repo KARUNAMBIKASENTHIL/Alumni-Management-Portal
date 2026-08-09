@@ -16,6 +16,9 @@ import Notifications from './pages/Notifications';
 import Admin from './pages/Admin';
 import Call from './pages/Call';
 import Mentoring from './pages/Mentoring';
+import Dashboard from './pages/Dashboard';
+import JobBoard from './pages/JobBoard';
+import MyApplications from './pages/MyApplications';
 
 function App() {
   return (
@@ -31,6 +34,7 @@ function App() {
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/feed" element={<Feed />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/profile/:id" element={<Profile />} />
@@ -39,6 +43,8 @@ function App() {
               <Route path="/sessions" element={<Sessions />} />
               <Route path="/call/:id" element={<Call />} />
               <Route path="/mentoring" element={<Mentoring />} />
+              <Route path="/job-board" element={<JobBoard />} />
+              <Route path="/my-applications" element={<MyApplications />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />
             </Route>

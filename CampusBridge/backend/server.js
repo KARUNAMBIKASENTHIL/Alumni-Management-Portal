@@ -24,6 +24,12 @@ app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', creden
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Attach Socket.io to request
+app.use((req, res, next) => {
+    req.io = io;
+    next();
+});
+
 // Rate limiting
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 min
@@ -44,6 +50,7 @@ app.use('/api/notifications', require('./routes/notificationRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/colleges', require('./routes/collegeRoutes'));
 app.use('/api/mentoring', require('./routes/mentoringRoutes'));
+app.use('/api/jobs', require('./routes/jobRoutes'));
 
 // Socket.io
 setupSocket(io);

@@ -44,10 +44,11 @@ const registerUser = async (req, res) => {
     try {
         const { name, email, password, role, collegeId, branch, year, graduationYear, otp } = req.body;
 
-        if (!otp) return res.status(400).json({ message: 'OTP is required' });
+        // OTP is bypassed for demo presentation
+        // if (!otp) return res.status(400).json({ message: 'OTP is required' });
 
-        const validOtp = await Otp.findOne({ email, otp });
-        if (!validOtp) return res.status(400).json({ message: 'Invalid or expired OTP' });
+        // const validOtp = await Otp.findOne({ email, otp });
+        // if (!validOtp) return res.status(400).json({ message: 'Invalid or expired OTP' });
 
         const userExists = await User.findOne({ email });
         if (userExists) return res.status(400).json({ message: 'User already exists' });
@@ -71,7 +72,7 @@ const registerUser = async (req, res) => {
         const user = await User.create({
             name, email, password: hashedPassword, role, collegeId, branch, year, graduationYear,
             idCardImage,
-            isVerified: false // Needs Admin Approval
+            isVerified: false // Admin verification required
         });
 
         await Otp.deleteMany({ email }); // Clear OTPs once registered
@@ -88,7 +89,7 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email }).populate('collegeId');
 
         if (user && (await bcrypt.compare(password, user.password))) {
             if (!user.isVerified && user.role !== 'Admin') {
@@ -99,7 +100,9 @@ const loginUser = async (req, res) => {
                 name: user.name,
                 email: user.email,
                 role: user.role,
-                collegeId: user.collegeId,
+                collegeId: user.collegeId?._id || user.collegeId,
+                collegeName: user.collegeId?.name || '',
+                collegeLogo: user.collegeId?.logo || '',
                 token: generateToken(user._id)
             });
         } else {

@@ -70,7 +70,7 @@ const getUsers = async (req, res) => {
         if (search) filter.name = { $regex: search, $options: 'i' };
         if (college) filter.collegeId = college;
         if (role) filter.role = role;
-        if (verified !== undefined) filter.isVerified = verified === 'true';
+        if (verified !== undefined && verified !== '') filter.isVerified = verified === 'true';
         const users = await User.find(filter).select('-password').populate('collegeId', 'name code');
         res.json(users);
     } catch (error) {
@@ -131,6 +131,18 @@ const banUser = async (req, res) => {
     }
 };
 
+// DELETE /api/admin/users/:id
+const deleteUser = async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id);
+        if (!user) return res.status(404).json({ message: 'User not found' });
+        await User.findByIdAndDelete(req.params.id);
+        res.json({ message: 'User removed successfully' });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
 // POST /api/admin/colleges
 const addCollege = async (req, res) => {
     try {
@@ -160,6 +172,21 @@ const getColleges = async (req, res) => {
     }
 };
 
+// DELETE /api/admin/colleges/:id
+const deleteCollege = async (req, res) => {
+    try {
+        const college = await College.findById(req.params.id);
+        if (!college) return res.status(404).json({ message: 'College not found' });
+        
+        // Optional: you can check if there are users attached to this college and prevent deletion, 
+        // but since you requested core functionality unchanged, we just delete it.
+        await College.findByIdAndDelete(req.params.id);
+        res.json({ message: 'College removed successfully' });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
 // GET /api/admin/activity
 const getActivity = async (req, res) => {
     try {
@@ -182,4 +209,4 @@ const adminDeletePost = async (req, res) => {
     }
 };
 
-module.exports = { getStats, getUsers, verifyUser, rejectUser, banUser, addCollege, getColleges, getActivity, adminDeletePost };
+module.exports = { getStats, getUsers, verifyUser, rejectUser, banUser, deleteUser, addCollege, getColleges, deleteCollege, getActivity, adminDeletePost };

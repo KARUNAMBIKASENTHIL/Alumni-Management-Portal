@@ -73,30 +73,30 @@ const Notifications = () => {
     };
 
     return (
-        <div className="max-w-2xl mx-auto space-y-6">
+        <div className="max-w-2xl mx-auto space-y-6 text-slate-800 animate-fade-in">
             <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold text-white">Notifications & Requests</h1>
+                <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Notifications & Requests</h1>
                 {data.unreadCount > 0 && (
-                    <button onClick={markRead} className="btn-secondary text-sm">Mark all read ({data.unreadCount})</button>
+                    <button onClick={markRead} className="btn-secondary text-xs py-2 px-4 cursor-pointer">Mark all read ({data.unreadCount})</button>
                 )}
             </div>
 
             {/* Pending Connection Requests */}
             {followRequests.length > 0 && (
                 <div className="space-y-4">
-                    <h2 className="text-lg font-semibold text-white">Connection Requests</h2>
+                    <h2 className="text-lg font-bold text-slate-900">Connection Requests</h2>
                     {followRequests.map(r => (
-                        <div key={r._id} className="card flex items-center justify-between">
+                        <div key={r._id} className="card bg-white border border-slate-100 rounded-3xl flex items-center justify-between p-5 shadow-sm">
                             <div className="flex items-center gap-3">
-                                <img src={r.profilePhoto ? `/${r.profilePhoto}` : `https://ui-avatars.com/api/?name=${r.name}`} className="w-10 h-10 rounded-full object-cover" alt="" />
+                                <img src={r.profilePhoto ? `/${r.profilePhoto}` : `https://ui-avatars.com/api/?name=${r.name}&background=6366f1&color=fff`} className="w-10 h-10 rounded-xl object-cover border border-slate-100" alt="" />
                                 <div>
-                                    <p className="text-white font-medium text-sm">{r.name}</p>
-                                    <p className="text-xs text-gray-400">{r.role}</p>
+                                    <p className="text-slate-900 font-semibold text-sm">{r.name}</p>
+                                    <p className="text-xs text-slate-500 font-medium">{r.role}</p>
                                 </div>
                             </div>
                             <div className="flex gap-2">
-                                <button onClick={() => handleAcceptFollow(r._id)} className="btn-primary text-xs py-1">Accept</button>
-                                <button onClick={() => handleRejectFollow(r._id)} className="btn-secondary text-xs py-1">Decline</button>
+                                <button onClick={() => handleAcceptFollow(r._id)} className="btn-primary text-xs py-1.5 px-4 bg-emerald-500 hover:bg-emerald-600 border-0 cursor-pointer">Accept</button>
+                                <button onClick={() => handleRejectFollow(r._id)} className="btn-secondary text-xs py-1.5 px-4 text-red-500 border-red-100 hover:bg-red-50 cursor-pointer">Decline</button>
                             </div>
                         </div>
                     ))}
@@ -106,22 +106,22 @@ const Notifications = () => {
             {/* Pending Mentoring Requests */}
             {mentoringRequests.length > 0 && (
                 <div className="space-y-4 mt-6">
-                    <h2 className="text-lg font-semibold text-white">Mentoring Requests</h2>
+                    <h2 className="text-lg font-bold text-slate-900">Mentoring Requests</h2>
                     {mentoringRequests.map(m => (
-                        <div key={m._id} className="card border border-primary/20">
+                        <div key={m._id} className="card bg-white border border-primary/20 rounded-3xl p-5 shadow-sm">
                             <div className="flex justify-between items-start mb-3">
                                 <div className="flex items-center gap-3">
-                                    <img src={m.studentId?.profilePhoto ? `/${m.studentId.profilePhoto}` : `https://ui-avatars.com/api/?name=${m.studentId?.name}`} className="w-10 h-10 rounded-full" alt="" />
+                                    <img src={m.studentId?.profilePhoto ? `/${m.studentId.profilePhoto}` : `https://ui-avatars.com/api/?name=${m.studentId?.name}&background=6366f1&color=fff`} className="w-10 h-10 rounded-xl object-cover border border-slate-100" alt="" />
                                     <div>
-                                        <p className="text-white font-medium text-sm">{m.studentId?.name} requested a session</p>
-                                        <p className="text-xs text-gray-400">Topic: {m.topic}</p>
+                                        <p className="text-slate-900 font-semibold text-sm">{m.studentId?.name} requested a session</p>
+                                        <p className="text-xs text-slate-500">Topic: {m.topic}</p>
                                     </div>
                                 </div>
                             </div>
-                            <p className="text-sm text-gray-300 mb-4 bg-dark rounded p-3">"{m.message}"</p>
+                            <p className="text-sm text-slate-600 mb-4 bg-slate-50 border border-slate-100 rounded-2xl p-3">"{m.message}"</p>
                             <div className="flex gap-2">
-                                <button onClick={() => handleAcceptMentoring(m._id)} className="btn-primary text-xs py-1.5 bg-success hover:bg-success">Accept & Schedule</button>
-                                <button onClick={() => handleRejectMentoring(m._id)} className="btn-secondary text-xs py-1.5 border-danger text-danger">Decline Session</button>
+                                <button onClick={() => handleAcceptMentoring(m._id)} className="btn-primary text-xs py-1.5 px-4 bg-emerald-500 hover:bg-emerald-600 border-0 cursor-pointer">Accept & Schedule</button>
+                                <button onClick={() => handleRejectMentoring(m._id)} className="btn-secondary text-xs py-1.5 px-4 text-red-500 border-red-100 hover:bg-red-50 cursor-pointer">Decline Session</button>
                             </div>
                         </div>
                     ))}
@@ -129,25 +129,25 @@ const Notifications = () => {
             )}
 
             <div className="space-y-4 mt-6">
-                <h2 className="text-lg font-semibold text-white">Activity</h2>
+                <h2 className="text-lg font-bold text-slate-900">Activity</h2>
                 {data.notifications.length === 0 ? (
-                    <div className="card text-center py-12 text-gray-500">No recent activity.</div>
+                    <div className="card bg-white border border-slate-100 rounded-3xl text-center py-16 text-slate-400 shadow-sm">No recent activity.</div>
                 ) : (
                     data.notifications.map(n => (
-                        <div key={n._id} className={`card flex items-start gap-4 ${!n.isRead ? 'border-primary/30' : ''}`}>
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${!n.isRead ? 'bg-primary/15' : 'bg-dark-hover'}`}>
-                                <HiOutlineBell className={`w-5 h-5 ${!n.isRead ? 'text-primary-light' : 'text-gray-500'}`} />
+                        <div key={n._id} className={`card bg-white border rounded-3xl flex items-start gap-4 p-5 shadow-sm ${!n.isRead ? 'border-primary/20' : 'border-slate-100'}`}>
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${!n.isRead ? 'bg-primary/10 border border-primary/20' : 'bg-slate-100 border border-slate-200'}`}>
+                                <HiOutlineBell className={`w-5 h-5 ${!n.isRead ? 'text-primary' : 'text-slate-400'}`} />
                             </div>
                             <div className="flex-1">
-                                <p className={`text-sm ${!n.isRead ? 'text-white font-medium' : 'text-gray-400'}`}>{n.content}</p>
+                                <p className={`text-sm ${!n.isRead ? 'text-slate-900 font-semibold' : 'text-slate-600'}`}>{n.content}</p>
                                 {n.type === 'MENTORING_ACCEPTED' && n.link?.includes('/call/') && (
-                                    <a href={n.link} className="inline-block mt-2 text-primary text-sm font-semibold hover:underline bg-primary/10 px-3 py-1 rounded">
+                                    <a href={n.link} className="inline-block mt-2 text-primary text-xs font-semibold hover:underline bg-primary/5 border border-primary/10 px-3 py-1.5 rounded-xl">
                                         Join Video Call
                                     </a>
                                 )}
-                                <p className="text-xs text-gray-600 mt-1">{timeAgo(n.createdAt)} ago</p>
+                                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1.5">{timeAgo(n.createdAt)} ago</p>
                             </div>
-                            {!n.isRead && <div className="w-2 h-2 rounded-full bg-primary mt-2" />}
+                            {!n.isRead && <div className="w-2.5 h-2.5 rounded-full bg-primary mt-2 shrink-0" />}
                         </div>
                     ))
                 )}

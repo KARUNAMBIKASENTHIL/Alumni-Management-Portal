@@ -29,8 +29,9 @@ const setupSocket = (io) => {
 
         console.log(`User connected: ${socket.user.name}`);
 
-        // Join college room
+        // Join college room and user room
         socket.join(`college_${socket.user.collegeId}`);
+        socket.join(userId);
 
         // Handle sending messages
         socket.on('sendMessage', async (data) => {

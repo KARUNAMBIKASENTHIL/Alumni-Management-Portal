@@ -66,27 +66,27 @@ const Call = () => {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-xl font-bold text-white flex items-center gap-2">
+                    <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                         {audioOnly
-                            ? <><HiOutlineMicrophone className="w-5 h-5 text-primary-light" /> Audio Call — CampusBridge</>
-                            : <><HiOutlineVideoCamera className="w-5 h-5 text-primary-light" /> Video Call — CampusBridge</>
+                            ? <><HiOutlineMicrophone className="w-5 h-5 text-primary" /> Audio Call — CampusBridge</>
+                            : <><HiOutlineVideoCamera className="w-5 h-5 text-primary" /> Video Call — CampusBridge</>
                         }
                     </h1>
-                    <p className="text-gray-400 text-sm mt-0.5">
+                    <p className="text-slate-500 text-sm mt-0.5">
                         {audioOnly ? 'You joined in audio-only mode.' : 'Full HD video session. Your camera & mic are active.'}
                     </p>
                 </div>
                 <div className="flex gap-2">
                     {audioOnly ? (
-                        <a href={`/call/${id}`} className="btn-secondary text-xs flex items-center gap-1">
+                        <a href={`/call/${id}`} className="btn-secondary text-xs flex items-center gap-1 cursor-pointer">
                             <HiOutlineVideoCamera className="w-4 h-4" /> Switch to Video
                         </a>
                     ) : (
-                        <a href={`/call/${id}?audioOnly=true`} className="btn-secondary text-xs flex items-center gap-1">
+                        <a href={`/call/${id}?audioOnly=true`} className="btn-secondary text-xs flex items-center gap-1 cursor-pointer">
                             <HiOutlineMicrophone className="w-4 h-4" /> Audio Only
                         </a>
                     )}
-                    <button onClick={() => navigate(-1)} className="btn-secondary text-xs text-red-400 border-red-500/30 hover:bg-red-500/10">
+                    <button onClick={() => navigate(-1)} className="btn-secondary text-xs text-red-500 border-red-100 hover:bg-red-50 cursor-pointer">
                         Leave
                     </button>
                 </div>
@@ -95,7 +95,7 @@ const Call = () => {
             {/* Jitsi container */}
             <div
                 id="jitsi-container"
-                className="w-full rounded-xl overflow-hidden border border-dark-border shadow-2xl bg-dark"
+                className="w-full rounded-xl overflow-hidden border border-slate-100 shadow-sm bg-white"
                 style={{ minHeight: '600px' }}
             />
         </div>

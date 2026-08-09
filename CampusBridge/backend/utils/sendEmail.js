@@ -5,8 +5,8 @@ const sendEmail = async (options) => {
         console.log("SENDING EMAIL. process.env.EMAIL_USER = ", process.env.EMAIL_USER);
         console.log("SENDING EMAIL. process.env.EMAIL_PASS = ", process.env.EMAIL_PASS ? "<HIDDEN>" : undefined);
 
-        // If no real credentials exist in .env, just log the email and succeed (for development/testing)
-        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+        // If no real credentials exist in .env or MOCK_EMAIL is true, just log the email and succeed
+        if (process.env.MOCK_EMAIL === 'true' || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
             console.log('\n================================================');
             console.log(`[MOCK EMAIL] TO: ${options.email}`);
             console.log(`[SUBJECT] ${options.subject}`);

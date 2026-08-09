@@ -31,7 +31,7 @@ const upload = multer({
     fileFilter: (req, file, cb) => {
         // Only accepted formats
         const ext = path.extname(file.originalname).toLowerCase();
-        if (file.fieldname === 'resumePDF' || file.fieldname === 'fileAttachment') {
+        if (file.fieldname === 'resumePDF' || file.fieldname === 'fileAttachment' || file.fieldname === 'resume') {
             if (ext !== '.pdf') {
                 return cb(new Error('Only PDF documents are allowed'));
             }

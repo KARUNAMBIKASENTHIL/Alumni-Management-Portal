@@ -75,63 +75,62 @@ const Profile = () => {
         }
     };
 
-    if (!profile) return <div className="text-center py-12 text-gray-500">Loading profile...</div>;
+    if (!profile) return <div className="text-center py-12 text-slate-500">Loading profile...</div>;
 
     return (
-        <div className="max-w-3xl mx-auto space-y-6">
+        <div className="max-w-3xl mx-auto space-y-6 text-slate-800">
             {/* Cover & Photo */}
-            <div className="card p-0 overflow-hidden">
-                <div className="h-48 bg-gradient-to-r from-primary via-purple-600 to-secondary relative">
+            <div className="card border border-slate-100 rounded-3xl p-0 overflow-hidden bg-white shadow-sm">
+                <div className="h-48 bg-gradient-to-r from-primary via-secondary to-accent relative">
                     <div className="absolute inset-0 bg-black/10" />
                 </div>
-                <div className="px-6 pb-6 relative">
-                    <div className="flex items-end gap-4 -mt-12">
-                        <div className="relative group">
-                            <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-white text-3xl font-bold border-4 border-dark-card overflow-hidden">
-                                {profile.profilePhoto ? (
-                                    <img src={`/${profile.profilePhoto}`} className="w-full h-full object-cover" alt="" />
-                                ) : profile.name?.charAt(0)}
-                            </div>
-                            {isOwn && (
-                                <label className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 rounded-2xl cursor-pointer transition-opacity">
-                                    <HiOutlinePencilSquare className="w-6 h-6 text-white" />
-                                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileUpload('profilePhoto', e.target.files[0])} />
-                                </label>
-                            )}
+                <div className="px-6 pb-6 relative flex flex-col md:flex-row gap-5">
+                    <div className="relative group shrink-0 -mt-14 mx-auto md:mx-0">
+                        <div className="w-28 h-28 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-4xl font-extrabold border-4 border-white overflow-hidden shadow-md">
+                            {profile.profilePhoto ? (
+                                <img src={`/${profile.profilePhoto}`} className="w-full h-full object-cover" alt="" />
+                            ) : profile.name?.charAt(0)}
                         </div>
-                        <div className="flex-1 pt-2">
+                        {isOwn && (
+                            <label className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 rounded-2xl cursor-pointer transition-opacity">
+                                <HiOutlinePencilSquare className="w-6 h-6 text-white" />
+                                <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileUpload('profilePhoto', e.target.files[0])} />
+                            </label>
+                        )}
+                    </div>
+                    <div className="flex-1 pt-2 text-center md:text-left">
                             {editing ? (
-                                <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input-field text-lg font-bold" />
+                                <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input-field text-lg font-bold bg-white" />
                             ) : (
-                                <h1 className="text-2xl font-bold text-white">{profile.name}</h1>
+                                <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">{profile.name}</h1>
                             )}
-                            <div className="flex items-center gap-2 mt-1">
-                                <span className="badge-primary">{profile.role}</span>
-                                <span className="text-gray-500 text-sm">{profile.branch}</span>
+                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-1.5">
+                                <span className="badge-primary uppercase text-[9px] tracking-wider font-bold">{profile.role}</span>
+                                <span className="text-slate-500 text-xs font-semibold">{profile.branch}</span>
                             </div>
-                            <p className="text-gray-500 text-sm mt-1">{profile.collegeId?.name}</p>
-                            <div className="flex gap-4 mt-2">
-                                <span className="text-gray-400 text-sm"><strong className="text-white">{profile.followers?.length || 0}</strong> Followers</span>
-                                <span className="text-gray-400 text-sm"><strong className="text-white">{profile.following?.length || 0}</strong> Following</span>
+                            <p className="text-slate-400 text-xs mt-1.5 font-medium">{profile.collegeId?.name}</p>
+                            <div className="flex justify-center md:justify-start gap-4 mt-3">
+                                <span className="text-slate-500 text-xs"><strong className="text-slate-900 font-bold">{profile.followers?.length || 0}</strong> Followers</span>
+                                <span className="text-slate-500 text-xs"><strong className="text-slate-900 font-bold">{profile.following?.length || 0}</strong> Following</span>
                             </div>
                         </div>
                         {isOwn && (
-                            <div className="flex gap-2 pt-2">
+                            <div className="flex gap-2 pt-2 self-stretch md:self-auto justify-center">
                                 {editing ? (
                                     <>
-                                        <button onClick={handleSave} className="btn-primary text-sm">Save</button>
-                                        <button onClick={() => setEditing(false)} className="btn-secondary text-sm">Cancel</button>
+                                        <button onClick={handleSave} className="btn-primary text-xs py-2 px-4 cursor-pointer">Save</button>
+                                        <button onClick={() => setEditing(false)} className="btn-secondary text-xs py-2 px-4 cursor-pointer">Cancel</button>
                                     </>
                                 ) : (
-                                    <button onClick={() => setEditing(true)} className="btn-secondary text-sm flex items-center gap-2">
-                                        <HiOutlinePencilSquare className="w-4 h-4" /> Edit Profile
+                                    <button onClick={() => setEditing(true)} className="btn-secondary text-xs py-2 px-4 flex items-center gap-2 cursor-pointer">
+                                        <HiOutlinePencilSquare className="w-4 h-4 text-primary" /> Edit Profile
                                     </button>
                                 )}
                             </div>
                         )}
                         {!isOwn && (
-                            <div className="flex gap-2 pt-2 flex-wrap items-center">
-                                <a href={`/chat`} className="btn-primary text-sm flex items-center gap-2">
+                            <div className="flex gap-2 pt-2 flex-wrap items-center justify-center md:justify-end">
+                                <a href={`/chat`} className="btn-primary text-xs py-2.5 px-4 flex items-center gap-2 cursor-pointer">
                                     <HiOutlineChatBubbleLeftRight className="w-4 h-4" /> Message
                                 </a>
                                 {(() => {
@@ -140,9 +139,9 @@ const Profile = () => {
                                     const isRequested = profile.followRequests?.some(f => (f._id || f).toString() === myId);
 
                                     if (isFollower) {
-                                        return <button className="btn-secondary text-sm" style={{ borderColor: '#6366f1', color: '#818cf8' }}>✓ Connected</button>;
+                                        return <button className="btn-secondary text-xs py-2.5 px-4 cursor-pointer" style={{ borderColor: '#6366f1', color: '#6366f1' }}>✓ Connected</button>;
                                     } else if (isRequested) {
-                                        return <button className="btn-secondary text-sm opacity-60 cursor-not-allowed">Requested</button>;
+                                        return <button className="btn-secondary text-xs py-2.5 px-4 opacity-60 cursor-not-allowed">Requested</button>;
                                     } else {
                                         return (
                                             <button
@@ -150,10 +149,10 @@ const Profile = () => {
                                                     try {
                                                         await API.post(`/users/${profile._id}/follow`);
                                                         toast.success('Connection Request Sent!');
-                                                        await fetchProfile(); // refresh to get updated state
+                                                        await fetchProfile();
                                                     } catch (err) { toast.error(err.response?.data?.message || 'Failed to connect'); }
                                                 }}
-                                                className="btn-secondary text-sm">
+                                                className="btn-secondary text-xs py-2.5 px-4 cursor-pointer">
                                                 + Connect
                                             </button>
                                         );
@@ -175,7 +174,7 @@ const Profile = () => {
                                                 toast.error(err.response?.data?.message || 'Failed to request');
                                             }
                                         }}
-                                        className="btn-primary text-sm bg-purple-600 hover:bg-purple-700 border-none">
+                                        className="btn-primary text-xs py-2.5 px-4 bg-secondary hover:bg-secondary/80 border-none cursor-pointer">
                                         Request Mentoring
                                     </button>
                                 )}
@@ -183,108 +182,111 @@ const Profile = () => {
                         )}
                     </div>
                 </div>
-            </div>
 
             {/* Bio */}
-            <div className="card">
-                <h2 className="text-lg font-semibold text-white mb-3">About</h2>
+            <div className="card border border-slate-100 rounded-3xl p-6 bg-white shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 mb-3">About</h2>
                 {editing ? (
-                    <textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} className="input-field min-h-[100px] resize-none" placeholder="Tell us about yourself..." />
+                    <textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} className="input-field min-h-[100px] resize-none text-xs bg-white" placeholder="Tell us about yourself..." />
                 ) : (
-                    <p className="text-gray-400 leading-relaxed">{profile.bio || 'No bio added yet.'}</p>
+                    <p className="text-slate-600 leading-relaxed text-xs">{profile.bio || 'No bio added yet.'}</p>
                 )}
             </div>
 
             {/* Skills */}
-            <div className="card">
-                <h2 className="text-lg font-semibold text-white mb-3">Skills</h2>
+            <div className="card border border-slate-100 rounded-3xl p-6 bg-white shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 mb-3">Skills</h2>
                 <div className="flex flex-wrap gap-2">
                     {(editing ? form.skills : profile.skills)?.map((s, i) => (
-                        <span key={i} className="badge-primary flex items-center gap-1">
+                        <span key={i} className="badge-primary flex items-center gap-1.5 text-xs font-semibold py-1.5 px-3 rounded-xl">
                             {s}
-                            {editing && <button onClick={() => removeSkill(s)}><HiOutlineXMark className="w-3 h-3" /></button>}
+                            {editing && <button onClick={() => removeSkill(s)} className="cursor-pointer text-slate-400 hover:text-slate-600"><HiOutlineXMark className="w-3 h-3" /></button>}
                         </span>
                     ))}
                     {editing && (
                         <div className="flex items-center gap-2">
-                            <input value={newSkill} onChange={(e) => setNewSkill(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addSkill()} className="input-field text-sm py-1 px-3 w-32" placeholder="Add skill" />
-                            <button onClick={addSkill} className="text-primary-light"><HiOutlinePlusCircle className="w-5 h-5" /></button>
+                            <input value={newSkill} onChange={(e) => setNewSkill(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addSkill()} className="input-field text-xs py-1 px-3 w-32 bg-white" placeholder="Add skill" />
+                            <button onClick={addSkill} className="text-primary cursor-pointer"><HiOutlinePlusCircle className="w-5 h-5" /></button>
                         </div>
                     )}
-                    {!editing && profile.skills?.length === 0 && <p className="text-gray-500 text-sm">No skills added.</p>}
+                    {!editing && profile.skills?.length === 0 && <p className="text-slate-500 text-xs">No skills added.</p>}
                 </div>
             </div>
 
             {/* Experience */}
-            <div className="card">
+            <div className="card border border-slate-100 rounded-3xl p-6 bg-white shadow-sm">
                 <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                        <HiOutlineBriefcase className="w-5 h-5" /> Experience
+                    <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <HiOutlineBriefcase className="w-5 h-5 text-primary" /> Experience
                     </h2>
                     {isOwn && (
-                        <button onClick={() => setShowExpForm(!showExpForm)} className="text-primary-light hover:text-primary text-sm font-medium">
+                        <button onClick={() => setShowExpForm(!showExpForm)} className="text-primary hover:text-primary-dark text-xs font-bold cursor-pointer">
                             + Add
                         </button>
                     )}
                 </div>
                 {showExpForm && (
-                    <div className="bg-dark rounded-xl p-4 mb-4 space-y-3">
-                        <input value={newExp.title} onChange={(e) => setNewExp({ ...newExp, title: e.target.value })} className="input-field text-sm" placeholder="Job Title" />
-                        <input value={newExp.company} onChange={(e) => setNewExp({ ...newExp, company: e.target.value })} className="input-field text-sm" placeholder="Company" />
+                    <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4.5 mb-4 space-y-3">
+                        <input value={newExp.title} onChange={(e) => setNewExp({ ...newExp, title: e.target.value })} className="input-field text-xs bg-white" placeholder="Job Title" />
+                        <input value={newExp.company} onChange={(e) => setNewExp({ ...newExp, company: e.target.value })} className="input-field text-xs bg-white" placeholder="Company" />
                         <div className="flex items-center gap-4">
-                            <input type="date" value={newExp.startDate} onChange={(e) => setNewExp({ ...newExp, startDate: e.target.value })} className="input-field text-sm" />
-                            <label className="flex items-center gap-2 text-gray-400 text-sm">
+                            <input type="date" value={newExp.startDate} onChange={(e) => setNewExp({ ...newExp, startDate: e.target.value })} className="input-field text-xs text-slate-500 bg-white" />
+                            <label className="flex items-center gap-2 text-slate-500 text-xs cursor-pointer select-none">
                                 <input type="checkbox" checked={newExp.current} onChange={(e) => setNewExp({ ...newExp, current: e.target.checked })} />
                                 Current
                             </label>
                         </div>
-                        <button onClick={addExperience} className="btn-primary text-sm">Add Experience</button>
+                        <button onClick={addExperience} className="btn-primary text-xs py-2 px-4 cursor-pointer">Add Experience</button>
                     </div>
                 )}
-                {profile.experience?.length > 0 ? profile.experience.map((exp, i) => (
-                    <div key={i} className="flex gap-4 py-3 border-b border-dark-border last:border-0">
-                        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                            <HiOutlineBriefcase className="w-5 h-5 text-primary-light" />
-                        </div>
-                        <div>
-                            <p className="font-semibold text-white text-sm">{exp.title}</p>
-                            <p className="text-gray-400 text-sm">{exp.company}</p>
-                            {exp.current && <span className="badge-success text-xs mt-1">Current</span>}
-                        </div>
+                {profile.experience?.length > 0 ? (
+                    <div className="space-y-4">
+                        {profile.experience.map((exp, i) => (
+                            <div key={i} className="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+                                    <HiOutlineBriefcase className="w-5 h-5 text-primary" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold text-slate-900 text-sm">{exp.title}</p>
+                                    <p className="text-slate-500 text-xs mt-0.5">{exp.company}</p>
+                                    {exp.current && <span className="badge-success text-[9px] font-bold uppercase tracking-wider mt-1.5 inline-block">Current</span>}
+                                </div>
+                            </div>
+                        ))}
                     </div>
-                )) : <p className="text-gray-500 text-sm">No experience added.</p>}
+                ) : <p className="text-slate-500 text-xs">No experience added.</p>}
             </div>
 
             {/* Education */}
-            <div className="card">
-                <h2 className="text-lg font-semibold text-white flex items-center gap-2 mb-3">
-                    <HiOutlineAcademicCap className="w-5 h-5" /> Education
+            <div className="card border border-slate-100 rounded-3xl p-6 bg-white shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+                    <HiOutlineAcademicCap className="w-5 h-5 text-secondary" /> Education
                 </h2>
-                <div className="flex gap-4 py-3">
-                    <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0">
+                <div className="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0 border border-secondary/20">
                         <HiOutlineAcademicCap className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
-                        <p className="font-semibold text-white text-sm">{profile.collegeId?.name || 'College'}</p>
-                        <p className="text-gray-400 text-sm">{profile.branch}</p>
-                        {profile.role === 'Student' && <p className="text-gray-500 text-xs">Year {profile.year}</p>}
-                        {profile.role === 'Alumni' && <p className="text-gray-500 text-xs">Graduated {profile.graduationYear}</p>}
+                        <p className="font-semibold text-slate-900 text-sm">{profile.collegeId?.name || 'College'}</p>
+                        <p className="text-slate-500 text-xs mt-0.5">{profile.branch}</p>
+                        {profile.role === 'Student' && <p className="text-slate-500 text-[10px] uppercase font-bold tracking-wider mt-1.5">Year {profile.year}</p>}
+                        {profile.role === 'Alumni' && <p className="text-slate-500 text-[10px] uppercase font-bold tracking-wider mt-1.5">Graduated {profile.graduationYear}</p>}
                     </div>
                 </div>
             </div>
 
             {/* Resume */}
-            <div className="card">
-                <h2 className="text-lg font-semibold text-white flex items-center gap-2 mb-3">
-                    <HiOutlineDocumentText className="w-5 h-5" /> Resume
+            <div className="card border border-slate-100 rounded-3xl p-6 bg-white shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                    <HiOutlineDocumentText className="w-5 h-5 text-accent" /> Resume
                 </h2>
                 {profile.resumePDF ? (
-                    <a href={`/${profile.resumePDF}`} target="_blank" rel="noreferrer" className="text-primary-light hover:underline text-sm">View Resume (PDF)</a>
+                    <a href={`/${profile.resumePDF}`} target="_blank" rel="noreferrer" className="text-primary hover:underline text-xs font-semibold bg-primary/5 border border-primary/10 rounded-xl py-2 px-4 inline-flex">View Resume (PDF)</a>
                 ) : (
-                    <p className="text-gray-500 text-sm">No resume uploaded.</p>
+                    <p className="text-slate-500 text-xs">No resume uploaded.</p>
                 )}
                 {isOwn && (
-                    <label className="inline-block mt-3 btn-secondary text-sm cursor-pointer">
+                    <label className="inline-block mt-4 btn-secondary text-xs cursor-pointer py-2 px-4 select-none bg-white">
                         Upload Resume
                         <input type="file" accept=".pdf" className="hidden" onChange={(e) => handleFileUpload('resumePDF', e.target.files[0])} />
                     </label>
